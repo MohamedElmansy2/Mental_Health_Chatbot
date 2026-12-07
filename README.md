@@ -23,6 +23,14 @@ Every user message passes through four NLP modules before a response is returned
 
 ---
 
+## 💰 What the routing saves
+
+Every message is classified first by a small few-shot intent model (`llama-3.3-70b-versatile`, capped at 10 output tokens). Only mental health questions continue to the RAG answer, which retrieves three passages and generates up to 300 to 400 tokens with a larger model. Greetings, gratitude, goodbyes and out-of-scope messages are answered from fixed replies, so they never call the RAG model at all and cost a fraction of a RAG turn.
+
+No aggregate saving percentage is quoted here, because the saving depends on the mix of messages a deployment actually receives. The mechanism, not a headline number, is what the code guarantees.
+
+---
+
 ## ⚙️ System Pipeline
 
 ```
